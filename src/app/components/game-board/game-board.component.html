@@ -1,0 +1,38 @@
+<main class="game-board">
+  <header class="game-board__header">
+    <h1 class="game-board__title" data-testid="game-title">Europace Bowling Game</h1>
+  </header>
+
+  <section class="game-board__scoreboard">
+    @for (frame of game.frames(); track $index) {
+      <app-frame
+        [frame]="frame"
+        [frameIndex]="$index"
+        [isActive]="$index === game.currentPosition().frameIndex && !game.isGameOver()"
+      />
+    }
+  </section>
+
+  <section class="game-board__actions">
+    @if (game.isGameOver()) {
+      <div class="game-board__result" data-testid="game-result">
+        <p class="game-board__final-score" data-testid="final-score">
+          Final Score: <strong>{{ game.totalScore() }}</strong>
+        </p>
+        <button class="game-board__reset" data-testid="new-game-button" (click)="resetGame()">New Game</button>
+      </div>
+    } @else {
+      <app-roll-input
+        [maxPins]="game.maxPinsForCurrentRoll()"
+        (rollSubmitted)="addRoll($event)"
+      />
+    }
+  </section>
+
+  @if (!game.isGameOver()) {
+    <footer class="game-board__footer" data-testid="game-footer">
+      Frame {{ game.currentPosition().frameIndex + 1 }} /
+      Roll {{ game.currentPosition().rollInFrame + 1 }}
+    </footer>
+  }
+</main>

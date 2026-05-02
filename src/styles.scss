@@ -1,0 +1,26 @@
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --color-primary: #2563eb;
+  --color-primary-hover: #1d4ed8;
+  --color-border: #d1d5db;
+  --color-active-bg: #eff6ff;
+  --color-roll-bg: #f3f4f6;
+  --color-strike: #dc2626;
+  --color-spare: #16a34a;
+  --color-error: #dc2626;
+  --color-text: #111827;
+  --color-text-muted: #6b7280;
+}
+
+body {
+  font-family: Roboto, Helvetica, Arial, sans-serif;
+  background: #f9fafb;
+  color: var(--color-text);
+  min-height: 100vh;
+  padding: 24px 16px;
+}

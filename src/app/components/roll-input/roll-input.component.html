@@ -1,0 +1,36 @@
+<div class="roll-input">
+  <form class="roll-input__form" (ngSubmit)="submitRoll()">
+    <label class="roll-input__label" data-testid="pins-label" for="pins">
+      Knocked pins (0 – {{ maxPins() }})
+    </label>
+
+    <div class="roll-input__controls">
+      <input
+        id="pins"
+        data-testid="pins-input"
+        class="roll-input__field"
+        type="number"
+        [formControl]="pinsControl"
+        [max]="maxPins()"
+        min="0"
+        autocomplete="off"
+        autofocus
+      />
+
+      <button
+        class="roll-input__button"
+        data-testid="roll-button"
+        type="submit"
+        [disabled]="pinsControl.invalid || pinsControl.value === null"
+      >
+        Roll!
+      </button>
+    </div>
+
+    @if (pinsControl.invalid && pinsControl.dirty) {
+      <span class="roll-input__error" data-testid="validation-error">
+        Enter a value between 0 and {{ maxPins() }}
+      </span>
+    }
+  </form>
+</div>

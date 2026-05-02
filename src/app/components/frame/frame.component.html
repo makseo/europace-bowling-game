@@ -1,0 +1,22 @@
+<div
+  class="frame"
+  data-testid="frame"
+  [class.frame--active]="isActive()"
+  [class.frame--tenth]="isTenthFrame()"
+  [class.frame--complete]="frame().isComplete"
+>
+  <div class="frame__number" data-testid="frame-number">{{ frameNumber() }}</div>
+  <div class="frame__rolls">
+    @for (text of frame().rollDisplayTexts; track $index) {
+      <span
+        class="frame__roll"
+        [attr.data-testid]="text === 'X' ? 'frame-roll-strike' : text === '/' ? 'frame-roll-spare' : 'frame-roll'"
+        [class.frame__roll--strike]="text === 'X'"
+        [class.frame__roll--spare]="text === '/'"
+      >{{ text }}</span>
+    }
+  </div>
+  <div class="frame__score" data-testid="frame-score">
+    {{ frame().cumulativeScore ?? '' }}
+  </div>
+</div>
